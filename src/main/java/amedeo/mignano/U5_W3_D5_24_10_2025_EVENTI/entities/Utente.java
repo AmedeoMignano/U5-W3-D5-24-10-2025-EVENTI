@@ -17,7 +17,7 @@ import java.util.List;
 @ToString
 @Entity
 @Table(name = "utenti")
-// @JsonIgnoreProperties("password", "authorities", "enabled", "accountNonLocked", "accountNonExpired", "credentialsNonExpired")
+@JsonIgnoreProperties({"password", "authorities", "enabled", "accountNonLocked", "accountNonExpired", "credentialsNonExpired"})
 // per gestire le autorizzazioni utente dovrà implementare l'interfaccia UserDetails
 public class Utente implements UserDetails {
     @Setter(AccessLevel.NONE)
@@ -35,11 +35,11 @@ public class Utente implements UserDetails {
     @Enumerated(EnumType.STRING)
     private Ruolo ruolo;
 
-    public Utente(String username, String email, String password) {
+    public Utente(String username, String email, String password, Ruolo ruolo) {
         this.username = username;
         this.email = email;
         this.password = password;
-        this.ruolo = Ruolo.UTENTE;
+        this.ruolo = ruolo;
     }
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
