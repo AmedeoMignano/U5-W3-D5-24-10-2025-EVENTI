@@ -65,5 +65,7 @@ public class EventiController {
                              @AuthenticationPrincipal Utente autenticato){
         eventiService.findByIdAndDelete(id, autenticato);
     }
+    // fino a qui sembra funzionare tutto
+    // adesso vado a gestire le funzioni sulle prenotazioni
 
 }
