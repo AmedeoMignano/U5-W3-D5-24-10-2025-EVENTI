@@ -42,4 +42,27 @@ public class UtentiService {
     public Utente findByEmail(String email) {
         return utentiRepository.findByEmail(email).orElseThrow(() -> new NotFoundException("L'utente con email " + email + " non è stato trovato"));
     }
+    public Utente findByIdAndUpdate(Long id, UtenteDTO payload){
+        Utente found = this.findById(id);
+        if(!found.getEmail().equals(payload.email())){
+            utentiRepository.findByEmail(payload.email()).ifPresent(dipendente -> {
+                throw new BadRequestException("L' e-mail " + payload.email() + " è già in uso");
+            });
+        }if(!found.getUsername().equals(payload.username())){
+            utentiRepository.findByUsername(payload.username()).ifPresent(dipendente -> {
+                throw new BadRequestException("L' usernname" + payload.username() + " è già in uso");
+            });
+        }
+        found.setEmail(payload.email());
+        found.setPassword(bcrypt.encode(payload.password()));
+        found.setUsername(payload.username());
+        found.setRuolo(payload.ruolo());
+        Utente updatedDipendente = utentiRepository.save(found);
+        log.info("Utente " + found.getId() + " aggiornato correttamente");
+        return updatedDipendente;
+    }
+    public void findByIdAndDelete(Long id){
+        Utente found = this.findById(id);
+        utentiRepository.delete(found);
+    }
 }
