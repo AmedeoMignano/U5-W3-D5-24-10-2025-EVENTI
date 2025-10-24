@@ -46,6 +46,11 @@ public class ExceptionsHandler {
     public ErrorsDTO handleNotFound(NotFoundException ex){
         return new ErrorsDTO(ex.getMessage(), LocalDateTime.now());
     }
+    @ExceptionHandler(IllegalStateException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ErrorsDTO handleIllegal(IllegalStateException ex){
+        return new ErrorsDTO("Errore nell'inserimento ruolo", LocalDateTime.now());
+    }
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public ErrorsDTO handleInternal(Exception ex){

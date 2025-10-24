@@ -23,23 +23,23 @@ public class Evento {
     @Column(nullable = false)
     private String descrizione;
     @Column(nullable = false)
-    private LocalDate data;
+    private String luogo;
     @Column(nullable = false)
-    private int capienza;
-    @Column(nullable = false, name = "posti_riservati")
-    private int postiRiservati;
+    private LocalDate data;
+    @Column(nullable = false, name = "posti_disponibili")
+    private int postiDisponibili;
+
     // l'evento deve avere un riferimento al creatore quindi lo relaziono con una many to one
     // seguendo il ragionamento fatto e verificabile nel mio diagramma
     @ManyToOne
     @JoinColumn(name = "organizzatore_id")
     private Utente organizzatore;
 
-    public Evento(String titolo, String descrizione, LocalDate data, int capienza, int postiRiservati, Utente organizzatore) {
+    public Evento(String titolo, String descrizione, String luogo, LocalDate data, int postiDisponibili) {
         this.titolo = titolo;
         this.descrizione = descrizione;
+        this.luogo = luogo;
         this.data = data;
-        this.capienza = capienza;
-        this.postiRiservati = postiRiservati;
-        this.organizzatore = organizzatore;
+        this.postiDisponibili = postiDisponibili;
     }
 }
